@@ -24,6 +24,30 @@
           "value": "这是 Ballot–Kimberling–Moses 表 5 中以一和负一为根的首一二次多项式那一行。证明最终递推的同时也检验了表中的初值，结果发现表中印刷的深度三的代大小四有误。\n\n将剩余类用两个坐标表示，即变量的系数与常数项，加一使两坐标之和增加，乘以变量则交换两个坐标。由此直接刻画每一代，并证明深度为正时每一代的元素个数等于其深度。递推随之显然；深度三的剩余类为常数三、变量的二倍以及变量加一，故深度三的代大小为三。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ is the exceptional value $G_0=1$; the recurrence is claimed from $n=3$ (uses $G_1=1$, $G_2=2$).",
+        "correspondence": {
+          "conclusion": "$G_0=1$, $G_n=n$ ($n\\ge1$), $G_n=2G_{n-1}-G_{n-2}$ ($n\\ge3$), and $G_3=3$ (so the printed Table 5 value 4 is wrong).",
+          "correspondence": "The ring is `AdjoinRoot (X^2 - C 1)`, with the same faithful tree definitions as c1. The statement gives G_0=1, G_n=n for n≥1, the recurrence G_n=2G_{n-1}-G_{n-2} in ℤ for n≥3 (so index subtraction is exact), and the correction `bkmG x 3 = 3`, which is the mathematical content of 'the printed G_3=4 is 3 instead'. Each part is exactly a conclusion of Proposition 2, and none is weakened or strengthened.",
+          "definitions": "Same tree as for c1 but in $\\mathbb Z[x]/(x^2-1)$: $S_0=\\{0\\}$, $S_{n+1}=S_n\\cup\\{p+1\\}\\cup\\{xp\\}$, $g_0=\\{0\\}$, $g_n=S_n\\setminus S_{n-1}$, $G_n=|g_n|$.",
+          "hypotheses": "None beyond $n\\ge1$ resp. $n\\ge3$.",
+          "reviewer": "site-review-AeQw3h-wJeflRPQWiNYKhE79z8TROEwTQAehrexl2PI",
+          "scope": "Original curated target direct-c8f3cc33e8a862a64868f43a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Work in $\\mathbb Z[x]/(x^2-1)$ with the same tree: $S_0=\\{0\\}$, $S_{n+1}=S_n\\cup\\{p+1:p\\in S_n\\}\\cup\\{xp:p\\in S_n\\}$, $g_0=\\{0\\}$, $g_n=S_n\\setminus S_{n-1}$ for $n\\ge1$, $G_n=|g_n|$. Then $G_0=1$, $G_n=n$ for every $n\\ge1$, $G_n=2G_{n-1}-G_{n-2}$ for every $n\\ge3$, and in particular $G_3=3$."
+        },
+        "dependencies": "Elementary: coordinates $(u,v)$ for $ux+v$, additions increase $u+v$, multiplication swaps.",
+        "domains": "$n\\in\\mathbb N$; residues in $\\mathbb Z[x]/(x^2-1)$; recurrence read in $\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "b9b4b6127aed0c5a685a22b75e8ddbe19d46b20b01842ad9da4f078079220a48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "669a3c90e8d2ce1d0a5513724facfe394ce07b5230f484e8188bd6a034ef833e"
+        },
+        "nonvacuity": "Unconditional statement about a concrete tree; source lists depth-3 residues $3,2x,x+1$.",
+        "preparer": "site-publication-d0d01fce0663ab193fa4cdc35d949293c52068bb",
+        "reviewer": "site-review-AeQw3h-wJeflRPQWiNYKhE79z8TROEwTQAehrexl2PI",
+        "source_sha256": "05681fd8835575ad06a8d7f8c247cd7fabf50cb0bc2ccc510a6fb7d5f5fa5e9c",
+        "target_digest": "3d860a0f9fa8bb039bc8338777d8ae0facf45b1d7313c1f2ba353aa7aae50d41"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d0d01fce0663ab193fa4cdc35d949293c52068bb",
         "sha256": "05681fd8835575ad06a8d7f8c247cd7fabf50cb0bc2ccc510a6fb7d5f5fa5e9c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d860a0f9fa8bb039bc8338777d8ae0facf45b1d7313c1f2ba353aa7aae50d41"
     }
   }
