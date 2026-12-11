@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb Z[x]/(x^2-1)$ with the same tree: $S_0=\\{0\\}$, $S_{n+1}=S_n\\cup\\{p+1:p\\in S_n\\}\\cup\\{xp:p\\in S_n\\}$, $g_0=\\{0\\}$, $g_n=S_n\\setminus S_{n-1}$ for $n\\ge1$, $G_n=|g_n|$. Then $G_0=1$, $G_n=n$ for every $n\\ge1$, $G_n=2G_{n-1}-G_{n-2}$ for every $n\\ge3$, and in particular $G_3=3$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial\n\n/-- Source §1: `S_0 = {0}`, `S_{n+1} = S_n ∪ {p+1 : p ∈ S_n} ∪ {x p : p ∈ S_n}`. -/\ndef bkmReach {R : Type} [CommRing R] (x : R) : ℕ → Set R\n  | 0 => {0}\n  | n + 1 => bkmReach x n ∪ (fun p => p + 1) '' bkmReach x n ∪ (fun p => x * p) '' bkmReach x n\n\n/-- Source §1: `g_0 = {0}`, `g_n = S_n \\ S_{n-1}` for `n ≥ 1`. -/\ndef bkmGen {R : Type} [CommRing R] (x : R) : ℕ → Set R\n  | 0 => {0}\n  | n + 1 => bkmReach x (n + 1) \\ bkmReach x n\n\n/-- Source §1: `G_n = |g_n|`. -/\nnoncomputable def bkmG {R : Type} [CommRing R] (x : R) (n : ℕ) : ℕ := (bkmGen x n).ncard\n\n/-- The quotient ring `ℤ[x]/(x^2-1)` (Proposition, §3). -/\nabbrev SiblingRing : Type := AdjoinRoot (X ^ 2 - C (1 : ℤ) : ℤ[X])\n\ndef wishpool_target_prop : Prop :=\n  let x : SiblingRing := AdjoinRoot.root _\n  bkmG x 0 = 1 ∧\n  (∀ n : ℕ, 1 ≤ n → bkmG x n = n) ∧\n  (∀ n : ℕ, 3 ≤ n → (bkmG x n : ℤ) = 2 * bkmG x (n - 1) - bkmG x (n - 2)) ∧\n  bkmG x 3 = 3\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d0d01fce0663ab193fa4cdc35d949293c52068bb",
+  "reading": {
+    "en": {
+      "contribution": "Writing a residue through its two coordinates, the coefficient of the variable and the constant term, adding one increases the sum of the coordinates while multiplication by the variable swaps the two coordinates. This gives a direct description of each generation and shows that every generation at positive depth has as many elements as its depth. The recurrence is then immediate, and the residues at depth three are the constant three, twice the variable, and the variable plus one, so the generation size at depth three is three.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The row and its printed values are from Ballot, Kimberling and Moses (2017), Table 5; the authors correct the printed generation size at depth three from four to three.",
+      "motivation": "This is the row of Ballot–Kimberling–Moses Table 5 for the monic quadratic with roots one and minus one. Proving the eventual recurrence also checks the printed initial data, and the printed generation size four at depth three turns out to be wrong.",
+      "statement": "Work in $\\mathbb Z[x]/(x^2-1)$ with the same tree: $S_0=\\{0\\}$, $S_{n+1}=S_n\\cup\\{p+1:p\\in S_n\\}\\cup\\{xp:p\\in S_n\\}$, $g_0=\\{0\\}$, $g_n=S_n\\setminus S_{n-1}$ for $n\\ge1$, $G_n=|g_n|$. Then $G_0=1$, $G_n=n$ for every $n\\ge1$, $G_n=2G_{n-1}-G_{n-2}$ for every $n\\ge3$, and in particular $G_3=3$.",
+      "title": "Roots one and minus one: generation size equals depth, corrected table entry"
+    },
+    "zh": {
+      "contribution": "将剩余类用两个坐标表示，即变量的系数与常数项，加一使两坐标之和增加，乘以变量则交换两个坐标。由此直接刻画每一代，并证明深度为正时每一代的元素个数等于其深度。递推随之显然；深度三的剩余类为常数三、变量的二倍以及变量加一，故深度三的代大小为三。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 证明。该行及其印刷数值来自 Ballot、Kimberling 和 Moses（2017）表 5；作者将印刷的深度三的代大小由四更正为三。",
+      "motivation": "这是 Ballot–Kimberling–Moses 表 5 中以一和负一为根的首一二次多项式那一行。证明最终递推的同时也检验了表中的初值，结果发现表中印刷的深度三的代大小四有误。",
+      "statement": "在 $\\mathbb Z[x]/(x^2-1)$ 中考虑同样的树：$S_0=\\{0\\}$，$S_{n+1}=S_n\\cup\\{p+1:p\\in S_n\\}\\cup\\{xp:p\\in S_n\\}$，$g_0=\\{0\\}$，$n\\ge1$ 时 $g_n=S_n\\setminus S_{n-1}$，$G_n=|g_n|$。则 $G_0=1$；对所有 $n\\ge1$，$G_n=n$；对所有 $n\\ge3$，$G_n=2G_{n-1}-G_{n-2}$；特别地 $G_3=3$。",
+      "title": "以一和负一为根的二次商环：各代大小等于深度及表值更正"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050746-7E79-RootsOneAndMinusOneGenerationSizeEqualsDepthCorrectedTableEntry",
+  "review_scope": {
+    "boundary_cases": "$n=0$ is the exceptional value $G_0=1$; the recurrence is claimed from $n=3$ (uses $G_1=1$, $G_2=2$).",
+    "correspondence": {
+      "conclusion": "$G_0=1$, $G_n=n$ ($n\\ge1$), $G_n=2G_{n-1}-G_{n-2}$ ($n\\ge3$), and $G_3=3$ (so the printed Table 5 value 4 is wrong).",
+      "correspondence": "The ring is `AdjoinRoot (X^2 - C 1)`, with the same faithful tree definitions as c1. The statement gives G_0=1, G_n=n for n≥1, the recurrence G_n=2G_{n-1}-G_{n-2} in ℤ for n≥3 (so index subtraction is exact), and the correction `bkmG x 3 = 3`, which is the mathematical content of 'the printed G_3=4 is 3 instead'. Each part is exactly a conclusion of Proposition 2, and none is weakened or strengthened.",
+      "definitions": "Same tree as for c1 but in $\\mathbb Z[x]/(x^2-1)$: $S_0=\\{0\\}$, $S_{n+1}=S_n\\cup\\{p+1\\}\\cup\\{xp\\}$, $g_0=\\{0\\}$, $g_n=S_n\\setminus S_{n-1}$, $G_n=|g_n|$.",
+      "hypotheses": "None beyond $n\\ge1$ resp. $n\\ge3$.",
+      "reviewer": "site-review-AeQw3h-wJeflRPQWiNYKhE79z8TROEwTQAehrexl2PI",
+      "scope": "Original curated target direct-c8f3cc33e8a862a64868f43a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Work in $\\mathbb Z[x]/(x^2-1)$ with the same tree: $S_0=\\{0\\}$, $S_{n+1}=S_n\\cup\\{p+1:p\\in S_n\\}\\cup\\{xp:p\\in S_n\\}$, $g_0=\\{0\\}$, $g_n=S_n\\setminus S_{n-1}$ for $n\\ge1$, $G_n=|g_n|$. Then $G_0=1$, $G_n=n$ for every $n\\ge1$, $G_n=2G_{n-1}-G_{n-2}$ for every $n\\ge3$, and in particular $G_3=3$."
+    },
+    "dependencies": "Elementary: coordinates $(u,v)$ for $ux+v$, additions increase $u+v$, multiplication swaps.",
+    "domains": "$n\\in\\mathbb N$; residues in $\\mathbb Z[x]/(x^2-1)$; recurrence read in $\\mathbb Z$.",
+    "nonvacuity": "Unconditional statement about a concrete tree; source lists depth-3 residues $3,2x,x+1$.",
+    "preparer": "site-publication-d0d01fce0663ab193fa4cdc35d949293c52068bb",
+    "reviewer": "site-review-AeQw3h-wJeflRPQWiNYKhE79z8TROEwTQAehrexl2PI",
+    "source_sha256": "05681fd8835575ad06a8d7f8c247cd7fabf50cb0bc2ccc510a6fb7d5f5fa5e9c",
+    "target_digest": "3d860a0f9fa8bb039bc8338777d8ae0facf45b1d7313c1f2ba353aa7aae50d41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 146–149",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The row and its printed values are from Ballot, Kimberling and Moses (2017), Table 5; the authors correct the printed generation size at depth three from four to three.",
+    "revision": "d0d01fce0663ab193fa4cdc35d949293c52068bb",
+    "sha256": "05681fd8835575ad06a8d7f8c247cd7fabf50cb0bc2ccc510a6fb7d5f5fa5e9c"
+  },
+  "source_digest": "05681fd8835575ad06a8d7f8c247cd7fabf50cb0bc2ccc510a6fb7d5f5fa5e9c",
+  "sources": {
+    "README.md": {
+      "sha256": "05681fd8835575ad06a8d7f8c247cd7fabf50cb0bc2ccc510a6fb7d5f5fa5e9c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- Source §1: `S_0 = {0}`, `S_{n+1} = S_n ∪ {p+1 : p ∈ S_n} ∪ {x p : p ∈ S_n}`. -/\ndef bkmReach {R : Type} [CommRing R] (x : R) : ℕ → Set R\n  | 0 => {0}\n  | n + 1 => bkmReach x n ∪ (fun p => p + 1) '' bkmReach x n ∪ (fun p => x * p) '' bkmReach x n\n\n/-- Source §1: `g_0 = {0}`, `g_n = S_n \\ S_{n-1}` for `n ≥ 1`. -/\ndef bkmGen {R : Type} [CommRing R] (x : R) : ℕ → Set R\n  | 0 => {0}\n  | n + 1 => bkmReach x (n + 1) \\ bkmReach x n\n\n/-- Source §1: `G_n = |g_n|`. -/\nnoncomputable def bkmG {R : Type} [CommRing R] (x : R) (n : ℕ) : ℕ := (bkmGen x n).ncard\n\n/-- The quotient ring `ℤ[x]/(x^2-1)` (Proposition, §3). -/\nabbrev SiblingRing : Type := AdjoinRoot (X ^ 2 - C (1 : ℤ) : ℤ[X])\n\ndef wishpool_target_prop : Prop :=\n  let x : SiblingRing := AdjoinRoot.root _\n  bkmG x 0 = 1 ∧\n  (∀ n : ℕ, 1 ≤ n → bkmG x n = n) ∧\n  (∀ n : ℕ, 3 ≤ n → (bkmG x n : ℤ) = 2 * bkmG x (n - 1) - bkmG x (n - 2)) ∧\n  bkmG x 3 = 3\n",
+    "state": "preparing",
+    "target_digest": "3d860a0f9fa8bb039bc8338777d8ae0facf45b1d7313c1f2ba353aa7aae50d41"
+  },
+  "target_id": "proposition"
+}
